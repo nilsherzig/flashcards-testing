@@ -10,25 +10,17 @@ Re-evaluates current LLMs on the flashcard arena from *Memory Machines* (Ozzie K
 
 | Generator | Cards (/hl) | T0 | T1 | T2 | T3 | Usable | ≥1 usable / hl | Report |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gemini 4 Neon (`agy`) | 253 (1.4) | 16 | 65 | 93 | 79 | 68.0% [62, 74] | 85.8% | — |
 | Sonnet 5 | 251 (1.4) | 23 | 87 | 91 | 50 | 56.2% [50, 62] | 72.2% | 58.0% |
 | Sonnet 5.6 | 418 (2.4) | 56 | 158 | 128 | 76 | 48.8% [44, 54] | 84.1% | — |
 
-- **Sonnet 5.6 vs. 5:** +11.9 pp [4.5, 19.3] highlight coverage, −7.4 pp [−13.6, −1.2] per-card usable rate, and 2× unusable cards/hl (1.2 vs. 0.6). Truncated to equal card counts per highlight, both score 57.7% usable. Under the report's unusable-card penalty formula: 52W–89L–35T for Sonnet 5.6.
+- **Gemini 4 Neon vs. Sonnet 5 / 5.6:** +11.8 pp [5.0, 18.6] usable rate and +13.6 pp [6.8, 20.5] highlight coverage over Sonnet 5 at the same card volume (0.46 vs. 0.62 unusable/hl). Over Sonnet 5.6: +19.2 pp [12.7, 25.9] usable rate and matching coverage (+1.7 pp [−4.5, 8.0]) with under half the unusable cards (0.46 vs. 1.22/hl). Equal-count deltas: +11.3 pp [4.6, 18.1] vs. Sonnet 5, +9.1 pp [2.3, 15.9] vs. Sonnet 5.6. Under the report's `CALIBRATED_JUDGE` penalty formula: 80W–39L–57T vs. Sonnet 5, 110W–26L–40T vs. Sonnet 5.6. Ran via `agy` (subscription CLI; minor prompt/tool-schema overhead, 0 tool calls).
+- **Sonnet 5.6 vs. 5:** +11.9 pp [4.5, 19.3] highlight coverage, −7.4 pp [−13.4, −1.1] per-card usable rate, and 2× unusable cards/hl (1.22 vs. 0.62). Equal-count usable rate is 57.7% for both; under `CALIBRATED_JUDGE`, 5.6 goes 56W–96L–24T.
 - **Baseline:** Sonnet 5 (56.2%) is close to its published 58.0%, on a different judge and highlight subset.
 
-### Prefixes: 67 and 33 highlights (effort: `high`)
+### Prefix: first 33 highlights (effort: `high`)
 
 Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
-
-**67 highlights:**
-
-| Generator | Cards | T0 | T1 | T2 | T3 | Usable | Eq. vs. 5 | Eq. vs. 5.6 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gemini 4 Neon | 100 | 5 | 25 | 40 | 30 | 70.0% [60, 80] | +17.2 [6, 29] | +14.0 [2, 27] |
-| Sonnet 5 | 101 | 8 | 44 | 36 | 13 | 48.5% [40, 58] | | |
-| Sonnet 5.6 | 172 | 27 | 70 | 53 | 22 | 43.6% [36, 52] | | |
-
-**First 33 highlights:**
 
 | Generator | Cards | T0 | T1 | T2 | T3 | Usable | Eq. vs. 5 | Eq. vs. 5.6 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -38,8 +30,8 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`)
 | Sonnet 5 | 49 | 4 | 19 | 20 | 6 | 53.1% [40, 65] | | |
 | Sonnet 5.6 | 78 | 13 | 30 | 24 | 11 | 44.9% [33, 58] | | |
 
-- Gemini 4 Neon scores higher than both Sonnets on 67 highlights. On 33 highlights, Gemini Helium and GPT-6 Astra are indistinguishable from either Sonnet; at equal card counts, Helium trails Neon by 13.6 pp [−27, 0].
-- Both Sonnets score lower on these prefixes than on all 176 highlights; rates are not comparable across tables.
+- Gemini Helium and GPT-6 Astra are indistinguishable from either Sonnet; at equal card counts, Helium trails Neon by 13.6 pp [−27, 0].
+- Both Sonnets score lower on this prefix than on all 176 highlights; rates are not comparable across tables.
 
 ## Judge Checks
 
@@ -80,7 +72,7 @@ uv run scripts/fetch_sources.py
 uv run scripts/arena.py estimate --limit 10   # free
 uv run scripts/arena.py run --limit 10        # paid
 
-# CLI generators (only grading is paid)
+# CLI generators (only grading is paid; --cards 0 runs all highlights)
 uv run scripts/cli_run.py generate --via codex --cards 50
 uv run scripts/cli_run.py grade --via codex --run <run id> --budget 1
 uv run scripts/cli_run.py regrade --run <run id> --model gemini-helium-high --cards 50
