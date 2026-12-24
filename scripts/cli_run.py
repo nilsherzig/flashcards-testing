@@ -143,17 +143,18 @@ def generate_one(row: dict, args: argparse.Namespace, run_id: str, version: str,
 
 
 async def generate(args: argparse.Namespace) -> None:
-    rows = arena.load_highlights(0, args.seed)
+    rows = arena.load_highlights(args.highlights, args.seed)
     version = subprocess.run([args.via, "--version"], capture_output=True, text=True).stdout.strip()
-    suffix = f"n{len(rows)}" if args.cards == 0 else f"{args.cards}cards"
+    by_highlights = args.highlights > 0 or args.cards == 0
+    suffix = f"n{len(rows)}" if by_highlights else f"{args.cards}cards"
     run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_run_{args.model}_{args.via}_{suffix}"
     responses = load_responses()
     if args.via == "codex":
         check_codex_login()
     records, total = [], 0
-    while len(records) < len(rows) and (args.cards == 0 or total < args.cards):
+    while len(records) < len(rows) and (by_highlights or total < args.cards):
         # Few parallel calls, and none near the end, so that hardly any highlight is generated in vain.
-        size = args.concurrency if args.cards == 0 else max(1, min(args.concurrency, (args.cards - total) // 5))
+        size = args.concurrency if by_highlights else max(1, min(args.concurrency, (args.cards - total) // 5))
         batch = rows[len(records) :][:size]
         calls = await asyncio.gather(
             *[asyncio.to_thread(generate_one, r, args, run_id, version, responses) for r in batch]
@@ -166,7 +167,7 @@ async def generate(args: argparse.Namespace) -> None:
                 "call": call["key"], "completion": text, "cards": [{"content": c, "grades": []} for c in cards], "errors": []})
             print(row["task_id"], len(cards), "cards, total", total, flush=True)
         quota = max((c[args.via].get("weekly_quota_percent") or 0 for c in calls), default=0)
-        if quota >= CODEX_WEEKLY_LIMIT and len(records) < len(rows) and (args.cards == 0 or total < args.cards):
+        if quota >= CODEX_WEEKLY_LIMIT and len(records) < len(rows) and (by_highlights or total < args.cards):
             raise SystemExit(f"stopped at {quota}% of the weekly quota, {total} cards; the answers are in the log")
     folder = arena.ROOT / "results/runs" / run_id
     folder.mkdir(parents=True)
@@ -321,6 +322,7 @@ def main() -> None:
     parser.add_argument("--via", default="agy", choices=CLIS)
     parser.add_argument("--model", help="default: " + ", ".join(f"{m} for {c}" for c, m in MODELS.items()))
     parser.add_argument("--cards", type=int, default=30, help="stop after the highlight that reaches this number, 0 for all highlights")
+    parser.add_argument("--highlights", type=int, default=0, help="exact number of highlights to generate (overrides --cards)")
     parser.add_argument("--run", help="run id to grade or regrade")
     parser.add_argument("--budget", type=float, default=1.0, help="USD limit for grading")
     parser.add_argument("--judge", default="claude-sonnet-5-6", choices=arena.PRICES)
