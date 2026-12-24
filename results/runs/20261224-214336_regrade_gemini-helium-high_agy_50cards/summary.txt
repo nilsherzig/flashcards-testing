@@ -1,0 +1,4 @@
+run 20261224-214336_regrade_gemini-helium-high_agy_50cards (via agy)
+cards of 20261224-185319_run_claude-sonnet-5-6_n176: 24 highlights, 50 cards
+before: T0 8, T1 19, T2 16, T3 7, usable 46.0%
+gemini-helium-high: T0 12, T1 18, T2 19, T3 1, usable 40.0%
