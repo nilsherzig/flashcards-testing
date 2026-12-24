@@ -75,19 +75,24 @@ def check_codex_login() -> None:
         raise SystemExit("the codex token expires within a day, run codex once to refresh it")
 
 
-def run_codex(prompt: str, model: str) -> dict:
+def run_codex(prompt: str, model: str, instructions: Path | None = arena.INSTRUCTION) -> dict:
     """Run codex with an empty home, so that global AGENTS.md, skills and MCP servers stay out."""
-    command = [
-        "codex", "exec", "--ignore-rules", "--skip-git-repo-check", "--sandbox", "read-only", "--web-search", "disabled",
-        "--no-subagents", "--no-read-memories", "--model", model, "--effort", EFFORT, "--json",
-        "-c", f'model_instructions_file="{arena.INSTRUCTION}"', "-",
-    ]
     with tempfile.TemporaryDirectory() as tmp:
         home, cwd = Path(tmp, "home"), Path(tmp, "cwd")
         home.mkdir()
         cwd.mkdir()
         shutil.copy(CODEX_CONFIG, home / "config.toml")
         (home / "auth.json").symlink_to(CODEX_LOGIN)
+        if instructions is None:
+            instr = Path(tmp, "judge.txt")
+            instr.write_text("Follow the instructions in the user prompt.\n")
+        else:
+            instr = instructions
+        command = [
+            "codex", "exec", "--ignore-rules", "--skip-git-repo-check", "--sandbox", "read-only", "--web-search", "disabled",
+            "--no-subagents", "--no-read-memories", "--model", model, "--effort", EFFORT, "--json",
+            "-c", f'model_instructions_file="{instr}"', "-",
+        ]
         env = os.environ | {"CODEX_HOME": str(home)}
         p = subprocess.run(command, cwd=cwd, env=env, input=prompt, capture_output=True, text=True, timeout=600)
         session = [json.loads(line) for f in home.glob("sessions/**/rollout*.jsonl") for line in f.open()]
@@ -101,7 +106,7 @@ def run_codex(prompt: str, model: str) -> dict:
         "tool_calls": sum(e["type"] == "response_item" and e["payload"]["type"].endswith("_call") for e in session),
         "error": None if ok else f"exit {p.returncode}, {len(messages)} messages",
         "weekly_quota_percent": limits[-1]["secondary"]["used_percent"] if limits else None,
-        "raw": {"command": command[:-2] + ["model_instructions_file=simple.txt", "-"], "exit": p.returncode, "output": events, "stderr": p.stderr},
+        "raw": {"command": command[:-2] + [f"model_instructions_file={instr.name}", "-"], "exit": p.returncode, "output": events, "stderr": p.stderr},
     }
 
 
@@ -178,25 +183,26 @@ def regrade_one(
     references: list[dict] | None = None,
 ) -> dict:
     request = arena.judge_request(row, row["references"] if references is None else references, card, args.model)
-    key = call_key(request | {"via": "agy"}, 0)
+    key = call_key(request | {"via": args.via}, 0)
     if key not in responses:
         start, started = time.monotonic(), now()
-        out = run_agy(request["messages"][0]["content"], args.model, "judge")
+        prompt = request["messages"][0]["content"]
+        out = run_agy(prompt, args.model, "judge") if args.via == "agy" else run_codex(prompt, args.model, instructions=None)
         tier = re.search(arena._RESPONSE_TEMPLATE, out["text"] or "")
         ok = tier is not None and tier.group(1) in arena.TIERS
         record = {
             "key": key, "run_id": run_id, "role": "judge", "task_id": row["task_id"], "sample": 0, "request": request,
-            "note": "via agy", "started": started, "seconds": time.monotonic() - start, "cost_usd": 0,
-            "agy": {"version": version, "tool_calls": out["tool_calls"], "raw": out["raw"]},
+            "note": f"via {args.via}", "started": started, "seconds": time.monotonic() - start, "cost_usd": 0,
+            args.via: {"version": version} | {k: v for k, v in out.items() if k not in ("text", "usage", "error")},
             "response": {
                 "model": args.model, "stop_reason": "end_turn", "usage": out["usage"],
                 "content": [{"type": "text", "text": out["text"]}],
             } if ok else None,
-            "error": None if ok else {"type": "agy", "message": out["error"] or "no tier in the answer"},
+            "error": None if ok else {"type": args.via, "message": out["error"] or "no tier in the answer"},
         }
         append(CALLS, record)
         if not ok:
-            raise RuntimeError(f"agy failed for {row['task_id']}: {record['error']}")
+            raise RuntimeError(f"{args.via} failed for {row['task_id']}: {record['error']}")
         responses[key] = record
     text = responses[key]["response"]["content"][0]["text"]
     return {"tier": re.search(arena._RESPONSE_TEMPLATE, text).group(1), "reasoning": text, "call": key}
@@ -234,10 +240,12 @@ async def regrade(args: argparse.Namespace) -> None:
 
 
 async def calibrate(args: argparse.Namespace) -> None:
-    """Grade each highlight's held-out human-rated card via agy, as in arena.calibrate."""
+    """Grade each highlight's held-out human-rated card via agy or codex, as in arena.calibrate."""
+    if args.via == "codex":
+        check_codex_login()
     rows = arena.load_highlights(args.cards, args.seed, need_article=False)
-    version = subprocess.run(["agy", "--version"], capture_output=True, text=True).stdout.strip()
-    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_calibrate_{args.model}_agy_n{len(rows)}"
+    version = subprocess.run([args.via, "--version"], capture_output=True, text=True).stdout.strip()
+    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_calibrate_{args.model}_{args.via}_n{len(rows)}"
     responses, semaphore = load_responses(), asyncio.Semaphore(args.concurrency)
     done_count = 0
 
@@ -260,14 +268,15 @@ async def calibrate(args: argparse.Namespace) -> None:
     folder = arena.ROOT / "results/runs" / run_id
     folder.mkdir(parents=True)
     info = manifest(vars(args), arena.DATASET, rows, arena.text_path)
-    info |= {"note": "via agy", "cli_version": version, "cli_config": (AGENTS / "judge/agent.md").read_text()}
+    config = AGENTS / "judge/agent.md" if args.via == "agy" else CODEX_CONFIG
+    info |= {"note": f"via {args.via}", "cli_version": version, "cli_config": config.read_text()}
     (folder / "manifest.json").write_text(json.dumps(info, indent=2, ensure_ascii=False))
     (folder / "records.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     done = [r for r in records if r["error"] is None]
     matrix = arena.pd.DataFrame(0, index=arena.TIERS, columns=arena.TIERS)
     for r in done:
         matrix.loc[r["human"], r["tier"]] += 1
-    lines = [f"run {run_id} (via agy)", "rows: human tier, columns: judge tier", matrix.to_string()]
+    lines = [f"run {run_id} (via {args.via})", "rows: human tier, columns: judge tier", matrix.to_string()]
     for name, m in (args.model, matrix.to_numpy()), ("published Sonnet 4.5", arena.CALIBRATED_JUDGE.confusion_matrix):
         if m.sum():
             verdict = (m[:2, :2].sum() + m[2:, 2:].sum()) / m.sum()
