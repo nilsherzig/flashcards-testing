@@ -1,0 +1,9 @@
+run 20261225-002810_calibrate_gemini-helium-high_agy_n80 (via agy)
+rows: human tier, columns: judge tier
+    T0  T1  T2  T3
+T0  17   6   0   0
+T1   4  15   6   0
+T2   0   1  17   7
+T3   2   2   3   0
+gemini-helium-high: same tier 61.3%, same usable verdict 86.2% (n=80)
+published Sonnet 4.5: same tier 49.0%, same usable verdict 80.4% (n=286)
