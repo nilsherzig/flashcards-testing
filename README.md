@@ -39,11 +39,12 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`)
 
 | Judge | Cards | Exact tier | Usable verdict | API cost / card |
 |---|---:|---:|---:|---:|
-| Gemini Helium (`agy`, `high`) | 80 | 61.3% | 86.2% | ~$0.040 |
+| Gemini Helium (`agy`, `high`) | 100 | 58.0% | 85.0% | ~$0.039 |
+| GPT-6.2-Sol (`codex`, `high`) | 100 | 51.0% | 82.0% | ~$0.011 |
 | Sonnet 5.6 (`medium`) | 100 | 49.0% | 84.0% | $0.017 |
 | Published Sonnet 4.5 (report) | 286 | 49.0% | 80.4% | — |
 
-On the shared 80 cards, Sonnet 5.6 scores 51.2% exact / 83.8% usable; Gemini Helium leads by +10.0 pp [1.2, 18.8] on exact tier and +2.5 pp [−3.7, 8.8] on usable verdict (0 tool calls). API costs use logged token counts at standard paid API rates without caching: Gemini Helium at $1.50/$7.50 per 1M in/out tokens (avg 2,870 in + 4,744 out incl. 3,723 thinking tokens, $3.19 for 80 cards; ran via `agy` subscription) and Sonnet 5.6 at $2/$10 (avg 3,656 in + 945 out, $1.68 for 100 cards).
+All three 100-card runs grade the same held-out cards (0 tool calls). Gemini Helium beats Sonnet 5.6 on exact tier by +9.0 pp [1.0, 17.0]; differences vs. GPT-6.2-Sol (+7.0 pp [−2.0, 16.0] exact) and all usable-verdict gaps are not significant. API costs use logged token counts at standard paid API rates without caching: Gemini Helium at $1.50/$7.50 per 1M in/out tokens (avg 2,880 in + 4,609 out incl. 3,583 thinking tokens, $3.89 / 100 cards; ran via `agy`), GPT-6.2-Sol at $2/$10 (avg 5,003 in + 82 out, $1.08 / 100 cards; ran via `codex`), and Sonnet 5.6 at $2/$10 (avg 3,656 in + 945 out, $1.68 / 100 cards).
 
 ### Sonnet 5.6 vs. Sonnet 4.6 (10 highlights, effort: `medium`)
 
@@ -84,7 +85,7 @@ uv run scripts/arena.py run --limit 10        # paid
 uv run scripts/cli_run.py generate --via codex --cards 50
 uv run scripts/cli_run.py grade --via codex --run <run id> --budget 1
 uv run scripts/cli_run.py regrade --run <run id> --model gemini-helium-high --cards 50
-uv run scripts/cli_run.py calibrate --model gemini-helium-high --cards 80
+uv run scripts/cli_run.py calibrate --via codex --model gpt-6.2-sol --cards 100
 ```
 
 API calls are logged and cached in `results/calls.jsonl`, so repeated calls are free. Source articles appear there only as URL and hash ([sources_report.json](data/sources_report.json)).
