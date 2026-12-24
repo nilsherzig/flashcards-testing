@@ -37,13 +37,13 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`)
 
 ### Human calibration (held-out human-rated cards)
 
-| Judge | Cards | Exact tier | Usable verdict |
-|---|---:|---:|---:|
-| Gemini Helium (`agy`, `high`) | 80 | 61.3% | 86.2% |
-| Sonnet 5.6 (`medium`) | 100 | 49.0% | 84.0% |
-| Published Sonnet 4.5 (report) | 286 | 49.0% | 80.4% |
+| Judge | Cards | Exact tier | Usable verdict | API cost / card |
+|---|---:|---:|---:|---:|
+| Gemini Helium (`agy`, `high`) | 80 | 61.3% | 86.2% | ~$0.040 |
+| Sonnet 5.6 (`medium`) | 100 | 49.0% | 84.0% | $0.017 |
+| Published Sonnet 4.5 (report) | 286 | 49.0% | 80.4% | — |
 
-On the shared 80 cards, Sonnet 5.6 scores 51.2% exact / 83.8% usable; Gemini Helium leads by +10.0 pp [1.2, 18.8] on exact tier and +2.5 pp [−3.7, 8.8] on usable verdict (0 tool calls).
+On the shared 80 cards, Sonnet 5.6 scores 51.2% exact / 83.8% usable; Gemini Helium leads by +10.0 pp [1.2, 18.8] on exact tier and +2.5 pp [−3.7, 8.8] on usable verdict (0 tool calls). API costs use logged token counts at standard paid API rates without caching: Gemini Helium at $1.50/$7.50 per 1M in/out tokens (avg 2,870 in + 4,744 out incl. 3,723 thinking tokens, $3.19 for 80 cards; ran via `agy` subscription) and Sonnet 5.6 at $2/$10 (avg 3,656 in + 945 out, $1.68 for 100 cards).
 
 ### Sonnet 5.6 vs. Sonnet 4.6 (10 highlights, effort: `medium`)
 
