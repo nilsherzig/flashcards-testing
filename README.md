@@ -7,7 +7,7 @@ Original work: [report](https://memory-machines.com/report) · [appendix](https:
 ## Summary
 
 - **Sonnet 5.6 vs. Sonnet 5 (176 highlights):** Sonnet 5.6 writes more cards per highlight (2.4 vs. 1.4), reaching a usable card on more highlights (+11.9 points [4.5, 19.3]) at a lower per-card usable rate (-7.4 points [-13.6, -1.2]) and twice as many unusable cards to reject (1.2 vs. 0.6). At equal card counts per highlight, both reach 57.7%.
-- **Gemini 4 Neon and GPT-6 Astra (smaller subsets):** On 67 highlights, Gemini 4 Neon beats both Sonnets; on the first 33, GPT-6 Astra cannot be told apart from them. Both ran via subscription CLIs (`agy`, `codex`) rather than an API, and Sonnet scores lower on these subsets than on all 176 highlights.
+- **Gemini 4 Neon, Gemini Helium and GPT-6 Astra (smaller subsets):** On 67 highlights, Gemini 4 Neon beats both Sonnets; on the first 33, Gemini Helium and GPT-6 Astra cannot be told apart from them. All three ran via subscription CLIs (`agy`, `codex`) rather than an API, and Sonnet scores lower on these subsets than on all 176 highlights.
 - **Judge caveats:** Each card was graded once (primarily by Sonnet 5.6, because the original Sonnet 4.5 judge is not available in the API), so bootstrap intervals exclude judge noise. Follow-up checks with Sonnet 4.6 and Gemini Helium leave a small self-preference open.
 
 ## Arena Results
@@ -26,7 +26,7 @@ Includes every highlight whose source article could be downloaded, run at effort
 - **Baseline check:** Sonnet 5 lands close to its published 58.0% despite a different judge and highlight set, though matching on one model does not establish whether model rankings would also match.
 - **Volume vs. precision:** Sonnet 5.6's lower usable share comes from its extra cards—when limited to equally many cards per highlight, both models score 57.7%. Under the original report's formula, which penalizes unusable cards, Sonnet 5.6 wins 52 highlights, loses 89, and ties 35.
 
-### Smaller subsets (Gemini 4 Neon and GPT-6 Astra)
+### Smaller subsets (Gemini 4 Neon, Gemini Helium and GPT-6 Astra)
 
 Taken from the start of the same highlight order at effort `high`, judged once per card by Sonnet 5.6. Each table compares models on identical highlights. **Equal count** is the point lead over Sonnet 5 or Sonnet 5.6 when both models keep only their first *n* cards per highlight (*n* being the smaller count of the two).
 
@@ -43,13 +43,15 @@ First 33 of those 67 highlights:
 | Generator | Cards | T0 | T1 | T2 | T3 | Usable | Equal count vs. 5 | Equal count vs. 5.6 |
 |---|---|---|---|---|---|---|---|---|
 | GPT-6 Astra | 50 | 4 | 18 | 11 | 17 | 56.0% [46, 68] | +0.0 [-17, 17] | +8.0 [-2, 21] |
+| Gemini Helium | 50 | 5 | 16 | 16 | 13 | 58.0% [44, 73] | +2.3 [-11, 16] | +8.0 [-6, 25] |
 | Gemini 4 Neon | 45 | 3 | 10 | 15 | 17 | 71.1% [60, 82] | | |
 | Sonnet 5 | 49 | 4 | 19 | 20 | 6 | 53.1% [40, 65] | | |
 | Sonnet 5.6 | 78 | 13 | 30 | 24 | 11 | 44.9% [33, 58] | | |
 
-- Gemini 4 Neon outperforms both Sonnets on these highlights, while GPT-6 Astra cannot be told apart from either Sonnet.
+- Gemini 4 Neon outperforms both Sonnets on these highlights, while Gemini Helium and GPT-6 Astra cannot be told apart from either Sonnet.
+- At equal card counts, Gemini Helium trails Gemini 4 Neon by 13.6 points [-27, 0], which is just short of significant.
 - Both Sonnets score lower here than across all 176 highlights, so these percentages do not transfer to the full table.
-- Gemini 4 Neon and GPT-6 Astra ran through subscription CLIs (`agy` and `codex`) instead of an API; those CLIs add a little text and tool definitions to the prompt, though no tool was called.
+- Gemini 4 Neon and Gemini Helium (`agy`) and GPT-6 Astra (`codex`) ran through subscription CLIs instead of an API; those CLIs add a little text and tool definitions to the prompt, though no tool was called.
 
 ## Judge Checks
 
