@@ -20,17 +20,18 @@ Re-evaluates current LLMs on the flashcard arena from *Memory Machines* (Ozzie K
 
 ### Prefix: first 33 highlights (effort: `high`)
 
-Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
+Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 / GPT-6.3 Astra (`codex`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
 
 | Generator | Cards | T0 | T1 | T2 | T3 | Usable | Eq. vs. 5 | Eq. vs. 5.6 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gemini 4 Neon | 45 | 3 | 10 | 15 | 17 | 71.1% [60, 82] | | |
+| GPT-6.3 Astra | 55 | 3 | 19 | 18 | 15 | 60.0% [48, 73] | +2.3 [−14, 18] | +9.3 [−4, 24] |
 | Gemini Helium | 50 | 5 | 16 | 16 | 13 | 58.0% [44, 73] | +2.3 [−11, 16] | +8.0 [−6, 25] |
 | GPT-6 Astra | 50 | 4 | 18 | 11 | 17 | 56.0% [46, 68] | +0.0 [−17, 17] | +8.0 [−2, 21] |
 | Sonnet 5 | 49 | 4 | 19 | 20 | 6 | 53.1% [40, 65] | | |
 | Sonnet 5.6 | 78 | 13 | 30 | 24 | 11 | 44.9% [33, 58] | | |
 
-- Gemini Helium and GPT-6 Astra are indistinguishable from either Sonnet; at equal card counts, Helium trails Neon by 13.6 pp [−27, 0].
+- GPT-6.3 Astra, Gemini Helium, and GPT-6 Astra are indistinguishable from either Sonnet on 33 highlights; at equal card counts, they trail Gemini 4 Neon by 9.1 pp [−25, 7] (GPT-6.3 Astra) and 13.6 pp [−27, 0] (Helium).
 - Both Sonnets score lower on this prefix than on all 176 highlights; rates are not comparable across tables.
 
 ## Judge Checks
