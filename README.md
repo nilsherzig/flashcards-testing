@@ -35,7 +35,15 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`)
 
 ## Judge Checks
 
-- **Human calibration:** On 100 held-out human-rated cards, Sonnet 5.6 matches human usable/unusable labels on 84.0% and exact tiers on 49.0% (published Sonnet 4.5 judge: 80.4% / 49.0% on 286 cards).
+### Human calibration (held-out human-rated cards)
+
+| Judge | Cards | Exact tier | Usable verdict |
+|---|---:|---:|---:|
+| Gemini Helium (`agy`, `high`) | 80 | 61.3% | 86.2% |
+| Sonnet 5.6 (`medium`) | 100 | 49.0% | 84.0% |
+| Published Sonnet 4.5 (report) | 286 | 49.0% | 80.4% |
+
+On the shared 80 cards, Sonnet 5.6 scores 51.2% exact / 83.8% usable; Gemini Helium leads by +10.0 pp [1.2, 18.8] on exact tier and +2.5 pp [−3.7, 8.8] on usable verdict (0 tool calls).
 
 ### Sonnet 5.6 vs. Sonnet 4.6 (10 highlights, effort: `medium`)
 
@@ -76,6 +84,7 @@ uv run scripts/arena.py run --limit 10        # paid
 uv run scripts/cli_run.py generate --via codex --cards 50
 uv run scripts/cli_run.py grade --via codex --run <run id> --budget 1
 uv run scripts/cli_run.py regrade --run <run id> --model gemini-helium-high --cards 50
+uv run scripts/cli_run.py calibrate --model gemini-helium-high --cards 80
 ```
 
 API calls are logged and cached in `results/calls.jsonl`, so repeated calls are free. Source articles appear there only as URL and hash ([sources_report.json](data/sources_report.json)).
