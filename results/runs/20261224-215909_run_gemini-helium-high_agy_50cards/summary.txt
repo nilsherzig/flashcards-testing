@@ -1,0 +1,5 @@
+run 20261224-215909_run_gemini-helium-high_agy_50cards (via agy)
+33 highlights, 50 cards
+tiers: T0 5, T1 16, T2 16, T3 13
+usable (T2+T3): 58.0%
+judge calls: 49 sent, 1 reused from the log, cost $0.8856
