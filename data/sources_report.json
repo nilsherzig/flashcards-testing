@@ -1,0 +1,963 @@
+[
+  {
+    "url": "https://99percentinvisible.org/episode/the-three-santas-of-slovenia/",
+    "highlights": 2,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 10517,
+    "found": 2,
+    "coverage": [
+      1.0,
+      0.99
+    ]
+  },
+  {
+    "url": "https://aeon.co/essays/what-turns-a-crisis-into-a-moment-for-substantive-change",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 19468,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://arxiv.org/pdf/2006.08381",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 65651,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://arxiv.org/pdf/2205.02075",
+    "highlights": 2,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 59203,
+    "found": 2,
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://arxiv.org/pdf/2408.10234",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 96442,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://arxiv.org/pdf/2501.12493",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 66067,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://asteriskmag.com/issues/04/is-our-children-learning",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 20616,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://asteriskmag.com/issues/09/greening-the-solar-system",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 23947,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://asteriskmag.com/issues/09/the-case-for-insect-consciousness",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 24722,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://asteriskmag.com/issues/10/traffic-fatalities-are-a-choice",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 17862,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://blog.jonudell.net/2021/09/03/notes-for-an-annotation-sdk/",
+    "highlights": 2,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 17017,
+    "found": 2,
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://blog.runpod.io/introduction-to-vllm-and-how-to-run-vllm-on-runpod-serverless/",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "raw-html",
+    "chars": 19294,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://commoncog.com/how-to-learn-tacit-knowledge/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 35608,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://commoncog.com/three-kinds-of-tacit-knowledge/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 15863,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://dailystoic.com/dont-borrow-suffering/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "raw-html",
+    "chars": 5243,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://dailystoic.com/meditations-marcus-aurelius/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 21881,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://darioamodei.com/machines-of-loving-grace",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 90611,
+    "found": 6,
+    "coverage": [
+      0.87,
+      1.0,
+      1.0,
+      0.96,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/rfc6455/",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 161215,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://distill.pub/2017/aia",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 47208,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://dynamicland.org/archive/2020/Tool_squares",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "raw-html",
+    "chars": 565,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://dynamicland.org/archived-emails/2017/11/email-DL2017-11-5be8be.html",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 10839,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://dynamicland.org/archived-websites/worrydream.com/refs/Kay_1994_-_A_bicycle_for_the_mind_redux.html",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 3239,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Atoms_for_Peace",
+    "highlights": 2,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Atoms_for_Peace'"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Egregore",
+    "highlights": 1,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Egregore'"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/High_Flight",
+    "highlights": 1,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/High_Flight'"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Lindy_effect",
+    "highlights": 2,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Lindy_effect'"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Lump_of_labour_fallacy",
+    "highlights": 1,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Lump_of_labour_fallacy'"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Small_multiple",
+    "highlights": 1,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://en.wikipedia.org/wiki/Small_multiple'"
+  },
+  {
+    "url": "https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "archive",
+    "method": "raw-html",
+    "chars": 79070,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      0.99,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://focusing.org/sixsteps",
+    "highlights": 6,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://focusing.org/sixsteps'"
+  },
+  {
+    "url": "https://history2.nasa.gov/sputnik/sputorig.html",
+    "highlights": 1,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://history2.nasa.gov/sputnik/sputorig.html'"
+  },
+  {
+    "url": "https://human.libretexts.org/Bookshelves/Composition/Introductory_Composition/Write-What-Matters_(Liza_Long_Amy_Minervini_and_Joel_Gladd)/11%3A_Addressing_Bias_and_Stakeholder_Concerns/11.01%3A_Introduction_to_Addressing_Bias_and_Stakeholder_Concerns",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 6882,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://human.libretexts.org/Bookshelves/Literature_and_Literacy/Poetry_Plays_Essays_and_other_Genres/88_Open_Essays_-_A_Reader_for_Students_of_Composition_and_Rhetoric_(Wangler_and_Ulrich)/Open_Essays/09%3A_Is_Burning_Trash_a_Good_Way_to_Handle_It_Waste_Incineration_in_5_Charts_(Baptista)",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 9593,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://kirkbyo.com/hosted/boykis-embeddings.pdf",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 176812,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://kirkbyo.com/hosted/paradox-of-horror.pdf",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 40571,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://lllyasviel.github.io/frame_pack_gitpage/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 3853,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://meltingasphalt.com/social-status-down-the-rabbit-hole/",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 35230,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://michaelnielsen.org/ddi/how-the-bitcoin-protocol-actually-works/",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "archive",
+    "method": "trafilatura",
+    "chars": 51232,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://michaelnotebook.com/dtd/index.html",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 44993,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://michaelnotebook.com/ongoing/hiums.html",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 22990,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://michaelnotebook.com/persistence/index.html",
+    "highlights": 4,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 32553,
+    "found": 4,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://michaelnotebook.com/xriskbrief/index.html",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 69782,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://newsletter.squishy.computer/p/the-shape-of-network-society",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 8583,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://nintil.com/substack-milquetoast",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 23479,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2025-01-23/nuclear-proliferation-and-nth-country-experiment",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 22317,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://ourworldindata.org/maternal-deaths-save-mothers",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 7002,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf",
+    "highlights": 2,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 31202,
+    "found": 2,
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+    "highlights": 4,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 24924,
+    "found": 4,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 28637,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://publicdomainreview.org/features/entering-the-public-domain/2025/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 1498,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://salvationarmy.ca/about-us/history/",
+    "highlights": 5,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://salvationarmy.ca/about-us/history/'"
+  },
+  {
+    "url": "https://security.apple.com/blog/private-cloud-compute/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 24590,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://sites.miamioh.edu/empire/files/2022/08/1510s-Las-Casas-How-the-slave-trade-from-Africa-to-the-Americas-began.pdf",
+    "highlights": 2,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://sites.miamioh.edu/empire/files/2022/08/1510s-Las-Casas-How-the-slave-trade-from-Africa-to-the-Americas-began.pdf'"
+  },
+  {
+    "url": "https://slimemoldtimemold.com/2022/02/10/the-scientific-virtues/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 70119,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://sorenkierkegaard.org/sickness-unto-death.html",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 31356,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://vitalik.eth.limo/general/2019/12/07/quadratic.html",
+    "highlights": 4,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 26379,
+    "found": 4,
+    "coverage": [
+      1.0,
+      1.0,
+      0.89,
+      1.0
+    ]
+  },
+  {
+    "url": "https://worksinprogress.co/issue/why-prediction-markets-arent-popular/",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 35037,
+    "found": 6,
+    "coverage": [
+      1.0,
+      0.97,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 144392,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://worrydream.com/MagicInk/",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 163228,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.alberta.ca/history-of-rat-control-in-alberta",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 16532,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.construction-physics.com/p/can-we-afford-large-scale-solar-pv",
+    "highlights": 6,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 15500,
+    "found": 6,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.construction-physics.com/p/does-all-semiconductor-manufacturing",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 14653,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.construction-physics.com/p/the-influence-of-bell-labs",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 20449,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.construction-physics.com/p/understanding-solar-energy",
+    "highlights": 4,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 22450,
+    "found": 4,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "pypdf",
+    "chars": 7028,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.epa.gov/climate-indicators/climate-change-indicators-wildfires",
+    "highlights": 1,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://web.archive.org/web/20251231215155id_/https://www.epa.gov/climate-indicators/climate-change-indicators-wildfires'"
+  },
+  {
+    "url": "https://www.feynmanlectures.caltech.edu/I_01.html",
+    "highlights": 6,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.feynmanlectures.caltech.edu/I_01.html'"
+  },
+  {
+    "url": "https://www.feynmanlectures.caltech.edu/I_39.html",
+    "highlights": 4,
+    "status": "failed",
+    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.feynmanlectures.caltech.edu/I_39.html'"
+  },
+  {
+    "url": "https://www.henrikkarlsson.xyz/p/good-ideas",
+    "highlights": 3,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 25437,
+    "found": 3,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.nuss-and-bolts.com/p/optimizing-a-webgpu-matmul-kernel",
+    "highlights": 2,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 17035,
+    "found": 2,
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.quantamagazine.org/mathematical-thinking-isnt-what-you-think-it-is-20241118/",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 9071,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.rebuilding.tech/posts/establishing-a-strategic-petroleum-reserve-for-industrial-resilience",
+    "highlights": 4,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 12383,
+    "found": 4,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.rebuilding.tech/posts/establishing-special-compute-zones",
+    "highlights": 1,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 13153,
+    "found": 1,
+    "coverage": [
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.statecraft.pub/p/how-to-calm-oil-markets",
+    "highlights": 2,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 42970,
+    "found": 2,
+    "coverage": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "url": "https://www.theculturist.io/p/why-myths-matter",
+    "highlights": 1,
+    "status": "incomplete",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 1248,
+    "found": 0,
+    "coverage": [
+      0.0
+    ]
+  },
+  {
+    "url": "https://www.thefp.com/p/the-five-things-president-trump-should-do",
+    "highlights": 2,
+    "status": "incomplete",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 4170,
+    "found": 1,
+    "coverage": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "url": "https://www.unbundle-the-university.com/",
+    "highlights": 5,
+    "status": "ok",
+    "origin": "live",
+    "method": "trafilatura",
+    "chars": 118804,
+    "found": 5,
+    "coverage": [
+      0.98,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+]

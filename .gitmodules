@@ -1,0 +1,3 @@
+[submodule "memory-machines"]
+	path = memory-machines
+	url = https://github.com/laddermedia/memory-machines
