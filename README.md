@@ -35,7 +35,7 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 Astra (`codex`)
 
 ## Judge Checks
 
-- **Human calibration:** Sonnet 5.6 matches human usable/unusable labels on 75% of 40 cards.
+- **Human calibration:** On 100 held-out human-rated cards, Sonnet 5.6 matches human usable/unusable labels on 84.0% and exact tiers on 49.0% (published Sonnet 4.5 judge: 80.4% / 49.0% on 286 cards).
 
 ### Sonnet 5.6 vs. Sonnet 4.6 (10 highlights, effort: `medium`)
 
