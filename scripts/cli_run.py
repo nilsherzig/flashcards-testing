@@ -3,6 +3,7 @@
   generate   one new conversation per highlight, until --cards are reached
   grade      grade the cards of a generate run (paid, stops before --budget)
   regrade    let a model behind agy grade the first --cards cards of a finished run
+  calibrate  let a model behind agy grade held-out human-rated cards
 
 Highlights come in the same order as in arena.py, and simple.txt is the system
 prompt. Both CLIs add something to every request that cannot be turned off:
@@ -172,8 +173,11 @@ async def generate(args: argparse.Namespace) -> None:
     print("run", run_id, len(records), "highlights", total, "cards")
 
 
-def regrade_one(row: dict, card: str, args: argparse.Namespace, run_id: str, version: str, responses: dict) -> dict:
-    request = arena.judge_request(row, row["references"], card, args.model)
+def regrade_one(
+    row: dict, card: str, args: argparse.Namespace, run_id: str, version: str, responses: dict,
+    references: list[dict] | None = None,
+) -> dict:
+    request = arena.judge_request(row, row["references"] if references is None else references, card, args.model)
     key = call_key(request | {"via": "agy"}, 0)
     if key not in responses:
         start, started = time.monotonic(), now()
@@ -229,6 +233,52 @@ async def regrade(args: argparse.Namespace) -> None:
     print("\n".join(lines))
 
 
+async def calibrate(args: argparse.Namespace) -> None:
+    """Grade each highlight's held-out human-rated card via agy, as in arena.calibrate."""
+    rows = arena.load_highlights(args.cards, args.seed, need_article=False)
+    version = subprocess.run(["agy", "--version"], capture_output=True, text=True).stdout.strip()
+    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_calibrate_{args.model}_agy_n{len(rows)}"
+    responses, semaphore = load_responses(), asyncio.Semaphore(args.concurrency)
+    done_count = 0
+
+    async def one(row: dict) -> dict:
+        nonlocal done_count
+        target = next(r for r in row["references"] if r["test_target"])
+        others = [r for r in row["references"] if not r["test_target"]]
+        record = {"task_id": row["task_id"], "human": target["tier"], "card": target["content"]}
+        async with semaphore:
+            try:
+                grade = await asyncio.to_thread(regrade_one, row, target["content"], args, run_id, version, responses, others)
+                out = record | grade | {"error": None}
+            except RuntimeError as e:
+                out = record | {"tier": None, "error": str(e)}
+        done_count += 1
+        print(f"{done_count}/{len(rows)} {row['task_id']} human={target['tier']} judge={out['tier']}", flush=True)
+        return out
+
+    records = await asyncio.gather(*[one(r) for r in rows])
+    folder = arena.ROOT / "results/runs" / run_id
+    folder.mkdir(parents=True)
+    info = manifest(vars(args), arena.DATASET, rows, arena.text_path)
+    info |= {"note": "via agy", "cli_version": version, "cli_config": (AGENTS / "judge/agent.md").read_text()}
+    (folder / "manifest.json").write_text(json.dumps(info, indent=2, ensure_ascii=False))
+    (folder / "records.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
+    done = [r for r in records if r["error"] is None]
+    matrix = arena.pd.DataFrame(0, index=arena.TIERS, columns=arena.TIERS)
+    for r in done:
+        matrix.loc[r["human"], r["tier"]] += 1
+    lines = [f"run {run_id} (via agy)", "rows: human tier, columns: judge tier", matrix.to_string()]
+    for name, m in (args.model, matrix.to_numpy()), ("published Sonnet 4.5", arena.CALIBRATED_JUDGE.confusion_matrix):
+        if m.sum():
+            verdict = (m[:2, :2].sum() + m[2:, 2:].sum()) / m.sum()
+            lines.append(f"{name}: same tier {m.trace() / m.sum():.1%}, same usable verdict {verdict:.1%} (n={m.sum()})")
+    for r in records:
+        if r["error"]:
+            lines.append(f"failed {r['task_id']} {r['error']}")
+    (folder / "summary.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 async def grade(args: argparse.Namespace) -> None:
     folder = arena.ROOT / "results/runs" / args.run
     records = [json.loads(line) for line in (folder / "generated.jsonl").open()]
@@ -258,7 +308,7 @@ async def grade(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["generate", "grade", "regrade"])
+    parser.add_argument("command", choices=["generate", "grade", "regrade", "calibrate"])
     parser.add_argument("--via", default="agy", choices=CLIS)
     parser.add_argument("--model", help="default: " + ", ".join(f"{m} for {c}" for c, m in MODELS.items()))
     parser.add_argument("--cards", type=int, default=30, help="stop after the highlight that reaches this number, 0 for all highlights")
@@ -271,7 +321,7 @@ def main() -> None:
     args.model = args.model or MODELS[args.via]
     args.effort, args.retry_incomplete = EFFORT, False
     load_dotenv(arena.ROOT / ".env")
-    asyncio.run({"generate": generate, "grade": grade, "regrade": regrade}[args.command](args))
+    asyncio.run({"generate": generate, "grade": grade, "regrade": regrade, "calibrate": calibrate}[args.command](args))
 
 
 if __name__ == "__main__":
