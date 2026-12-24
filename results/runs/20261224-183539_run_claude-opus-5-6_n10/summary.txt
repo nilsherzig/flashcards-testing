@@ -1,0 +1,6 @@
+run 20261224-183539_run_claude-opus-5-6_n10
+10/10 highlights, 18 cards, 18 grades
+tiers: T0 3, T1 6, T2 4, T3 5
+usable (T2+T3): 50.0%
+highlights without a parsed card: 0
+calls: 28 sent, 0 reused from the log, cost $0.7708

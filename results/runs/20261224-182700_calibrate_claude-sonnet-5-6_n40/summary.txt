@@ -1,0 +1,10 @@
+run 20261224-182700_calibrate_claude-sonnet-5-6_n40
+rows: human tier, columns: judge tier
+    T0  T1  T2  T3
+T0   5   5   1   0
+T1   0   6   4   1
+T2   0   0   5   8
+T3   2   2   1   0
+claude-sonnet-5-6: same tier 40.0%, same usable verdict 75.0% (n=40)
+published Sonnet 4.5: same tier 49.0%, same usable verdict 80.4% (n=286)
+calls: 40 sent, 0 reused from the log, cost $0.6698

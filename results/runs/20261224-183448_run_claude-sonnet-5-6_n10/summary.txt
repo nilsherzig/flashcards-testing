@@ -1,0 +1,6 @@
+run 20261224-183448_run_claude-sonnet-5-6_n10
+10/10 highlights, 19 cards, 19 grades
+tiers: T0 4, T1 4, T2 4, T3 7
+usable (T2+T3): 57.9%
+highlights without a parsed card: 0
+calls: 2 sent, 27 reused from the log, cost $0.0350
