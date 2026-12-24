@@ -2,6 +2,7 @@
 
   generate   one new conversation per highlight, until --cards are reached
   grade      grade the cards of a generate run (paid, stops before --budget)
+  regrade    let a model behind agy grade the first --cards cards of a finished run
 
 Highlights come in the same order as in arena.py, and simple.txt is the system
 prompt. Both CLIs add something to every request that cannot be turned off:
@@ -17,6 +18,7 @@ import asyncio
 import base64
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -32,17 +34,16 @@ from call_log import CALLS, append, call_key, load_responses, manifest, now, wit
 
 MODELS = {"agy": "gemini-4-neon-high", "codex": "gpt-6-astra"}
 EFFORT = "high"  # for agy it is part of the model name
-AGENT = "flashcards"
 WORKSPACE = arena.ROOT / "agy"
-AGENT_FILE = WORKSPACE / f".agents/agents/{AGENT}/agent.md"
+AGENTS = WORKSPACE / ".agents/agents"
 CONVERSATIONS = Path.home() / ".gemini/antigravity-cli/conversations"
 CODEX_CONFIG = arena.ROOT / "codex/config.toml"
 CODEX_LOGIN = Path.home() / ".codex/auth.json"
 CODEX_WEEKLY_LIMIT = 95  # percent of the weekly quota at which no further call starts
 
 
-def run_agy(prompt: str, model: str) -> dict:
-    command = ["agy", "--agent", AGENT, "--model", model, "--output-format", "json", "--disable-slash-commands"]
+def run_agy(prompt: str, model: str, agent: str = "flashcards") -> dict:
+    command = ["agy", "--agent", agent, "--model", model, "--output-format", "json", "--disable-slash-commands"]
     p = subprocess.run(command, cwd=WORKSPACE, input=prompt, capture_output=True, text=True, timeout=600)
     try:
         out = json.loads(p.stdout)
@@ -162,11 +163,68 @@ async def generate(args: argparse.Namespace) -> None:
     folder = arena.ROOT / "results/runs" / run_id
     folder.mkdir(parents=True)
     info = manifest(vars(args), arena.DATASET, rows[: len(records)], arena.text_path)
-    config = AGENT_FILE if args.via == "agy" else CODEX_CONFIG
+    config = AGENTS / "flashcards/agent.md" if args.via == "agy" else CODEX_CONFIG
     info |= {"note": f"via {args.via}", "cli_version": version, "cli_config": config.read_text()}
     (folder / "manifest.json").write_text(json.dumps(info, indent=2, ensure_ascii=False))
     (folder / "generated.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     print("run", run_id, len(records), "highlights", total, "cards")
+
+
+def regrade_one(row: dict, card: str, args: argparse.Namespace, run_id: str, version: str, responses: dict) -> dict:
+    request = arena.judge_request(row, row["references"], card, args.model)
+    key = call_key(request | {"via": "agy"}, 0)
+    if key not in responses:
+        start, started = time.monotonic(), now()
+        out = run_agy(request["messages"][0]["content"], args.model, "judge")
+        tier = re.search(arena._RESPONSE_TEMPLATE, out["text"] or "")
+        ok = tier is not None and tier.group(1) in arena.TIERS
+        record = {
+            "key": key, "run_id": run_id, "role": "judge", "task_id": row["task_id"], "sample": 0, "request": request,
+            "note": "via agy", "started": started, "seconds": time.monotonic() - start, "cost_usd": 0,
+            "agy": {"version": version, "tool_calls": out["tool_calls"], "raw": out["raw"]},
+            "response": {
+                "model": args.model, "stop_reason": "end_turn", "usage": out["usage"],
+                "content": [{"type": "text", "text": out["text"]}],
+            } if ok else None,
+            "error": None if ok else {"type": "agy", "message": out["error"] or "no tier in the answer"},
+        }
+        append(CALLS, record)
+        if not ok:
+            raise RuntimeError(f"agy failed for {row['task_id']}: {record['error']}")
+        responses[key] = record
+    text = responses[key]["response"]["content"][0]["text"]
+    return {"tier": re.search(arena._RESPONSE_TEMPLATE, text).group(1), "reasoning": text, "call": key}
+
+
+async def regrade(args: argparse.Namespace) -> None:
+    source = [json.loads(line) for line in (arena.ROOT / "results/runs" / args.run / "records.jsonl").open()]
+    source = {r["task_id"]: r for r in source}
+    rows = [r for r in arena.load_highlights(0, args.seed) if r["task_id"] in source]
+    todo = [(row, card) for row in rows for card in source[row["task_id"]]["cards"]][: args.cards]
+    version = subprocess.run(["agy", "--version"], capture_output=True, text=True).stdout.strip()
+    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_regrade_{args.model}_agy_{len(todo)}cards"
+    responses, semaphore = load_responses(), asyncio.Semaphore(args.concurrency)
+
+    async def one(row: dict, card: dict) -> dict:
+        async with semaphore:
+            grade = await asyncio.to_thread(regrade_one, row, card["content"], args, run_id, version, responses)
+        return {"task_id": row["task_id"], "content": card["content"], "before": card["grades"][0]["tier"], **grade}
+
+    records = await asyncio.gather(*[one(*t) for t in todo])
+    folder = arena.ROOT / "results/runs" / run_id
+    folder.mkdir(parents=True)
+    used = list({row["task_id"]: row for row, _ in todo}.values())
+    info = manifest(vars(args), arena.DATASET, used, arena.text_path)
+    info |= {"note": "via agy", "cli_version": version, "cli_config": (AGENTS / "judge/agent.md").read_text()}
+    (folder / "manifest.json").write_text(json.dumps(info, indent=2, ensure_ascii=False))
+    (folder / "records.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
+    lines = [f"run {run_id} (via agy)", f"cards of {args.run}: {len(used)} highlights, {len(records)} cards"]
+    for name, field in ("before", "before"), (args.model, "tier"):
+        tiers = Counter(r[field] for r in records)
+        usable = (tiers["T2"] + tiers["T3"]) / len(records)
+        lines.append(f"{name}: {', '.join(f'{t} {tiers[t]}' for t in arena.TIERS)}, usable {usable:.1%}")
+    (folder / "summary.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
 
 
 async def grade(args: argparse.Namespace) -> None:
@@ -198,11 +256,11 @@ async def grade(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["generate", "grade"])
+    parser.add_argument("command", choices=["generate", "grade", "regrade"])
     parser.add_argument("--via", default="agy", choices=CLIS)
     parser.add_argument("--model", help="default: " + ", ".join(f"{m} for {c}" for c, m in MODELS.items()))
     parser.add_argument("--cards", type=int, default=30, help="stop after the highlight that reaches this number")
-    parser.add_argument("--run", help="run id to grade")
+    parser.add_argument("--run", help="run id to grade or regrade")
     parser.add_argument("--budget", type=float, default=1.0, help="USD limit for grading")
     parser.add_argument("--judge", default="claude-sonnet-5-6", choices=arena.PRICES)
     parser.add_argument("--seed", type=int, default=0)
@@ -211,7 +269,7 @@ def main() -> None:
     args.model = args.model or MODELS[args.via]
     args.effort, args.retry_incomplete = EFFORT, False
     load_dotenv(arena.ROOT / ".env")
-    asyncio.run({"generate": generate, "grade": grade}[args.command](args))
+    asyncio.run({"generate": generate, "grade": grade, "regrade": regrade}[args.command](args))
 
 
 if __name__ == "__main__":
