@@ -1,0 +1,5 @@
+run 20261224-210707_run_gpt-6-astra_codex_50cards (via codex)
+33 highlights, 50 cards
+tiers: T0 4, T1 18, T2 11, T3 17
+usable (T2+T3): 56.0%
+judge calls: 50 sent, 0 reused from the log, cost $0.8924

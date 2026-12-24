@@ -1,0 +1,5 @@
+run 20261224-210514_run_gemini-4-neon-high_agy_100cards (via agy)
+67 highlights, 100 cards
+tiers: T0 5, T1 25, T2 40, T3 30
+usable (T2+T3): 70.0%
+judge calls: 70 sent, 30 reused from the log, cost $1.3299
