@@ -20,7 +20,7 @@ Re-evaluates current LLMs on the flashcard arena from *Memory Machines* (Ozzie K
 
 ### Prefix: first 33 highlights (effort: `high`)
 
-Same highlight order. Gemini 4 Neon and Helium (`agy`), GPT-6 / GPT-6.3 Astra (`codex`), and Opus 5.6 (`claude`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
+Same highlight order. Gemini 4 Neon and Helium (`agy`), GPT-6 / GPT-6.3 Astra (`codex`), and Opus 5.6 / Fable 5.2 (`claude`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
 
 | Generator | Cards | T0 | T1 | T2 | T3 | Usable | Eq. vs. 5 | Eq. vs. 5.6 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -31,9 +31,11 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`), GPT-6 / GPT-6.3 Astra (`
 | Sonnet 5 | 49 | 4 | 19 | 20 | 6 | 53.1% [40, 65] | | |
 | Opus 5.6 | 70 | 10 | 23 | 21 | 16 | 52.9% [43, 63] | +2.2 [−13, 18] | +9.1 [−2, 19] |
 | Sonnet 5.6 | 78 | 13 | 30 | 24 | 11 | 44.9% [33, 58] | | |
+| Fable 5.2 | 86 | 13 | 36 | 22 | 15 | 43.0% [34, 54] | −4.2 [−19, 11] | −1.4 [−13, 9] |
 
-- GPT-6.3 Astra, Gemini Helium, GPT-6 Astra, and Opus 5.6 are indistinguishable from either Sonnet on 33 highlights; at equal card counts, they trail Gemini 4 Neon by 9.1 pp [−25, 7] (GPT-6.3 Astra), 13.3 pp [−28, 2] (Opus 5.6), and 13.6 pp [−27, 0] (Helium).
+- GPT-6.3 Astra, Gemini Helium, GPT-6 Astra, Opus 5.6, and Fable 5.2 are indistinguishable from either Sonnet on 33 highlights; at equal card counts, they trail Gemini 4 Neon by 9.1 pp [−25, 7] (GPT-6.3 Astra), 13.3 pp [−28, 2] (Opus 5.6), 13.6 pp [−27, 0] (Helium), and 17.8 pp [−29, −7] (Fable 5.2).
 - Opus 5.6 writes 2.1 cards/hl; 87.9% of highlights get at least one usable card (Gemini 4 Neon: 84.8%), at 1.00 vs. 0.39 unusable cards/hl.
+- Fable 5.2 writes the most cards (2.6/hl) and the most unusable ones (1.48/hl), with 81.8% highlight coverage; at equal card counts it trails Opus 5.6 by 10.1 pp [−21, 0].
 - Both Sonnets score lower on this prefix than on all 176 highlights; rates are not comparable across tables.
 
 ## Judge Checks
