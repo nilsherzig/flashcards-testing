@@ -1,0 +1,5 @@
+run 20261225-010216_run_claude-opus-5-6_claude_n33 (via claude)
+33 highlights, 70 cards
+tiers: T0 10, T1 23, T2 21, T3 16
+usable (T2+T3): 52.9%
+judge calls: 69 sent, 1 reused from the log, cost $1.2517
