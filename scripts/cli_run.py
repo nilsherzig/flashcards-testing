@@ -1,4 +1,4 @@
-"""Generate cards through a subscription CLI (agy or codex) and grade them.
+"""Generate cards through a subscription CLI (agy, codex or claude) and grade them.
 
   generate   one new conversation per highlight, until --cards are reached
   grade      grade the cards of a generate run (paid, stops before --budget)
@@ -6,10 +6,11 @@
   calibrate  let a model behind agy grade held-out human-rated cards
 
 Highlights come in the same order as in arena.py, and simple.txt is the system
-prompt. Both CLIs add something to every request that cannot be turned off:
+prompt. All CLIs add something to every request that cannot be turned off:
 
   agy     the local time, a note about the selected model, the tool manage_task
   codex   the tools exec, wait, request_user_input_async and sleep
+  claude  one sentence naming the Agent SDK, the working directory, platform and date
 
 The log records how many tool calls a conversation made.
 """
@@ -33,13 +34,18 @@ from dotenv import load_dotenv
 import arena
 from call_log import CALLS, append, call_key, load_responses, manifest, now, without_article
 
-MODELS = {"agy": "gemini-4-neon-high", "codex": "gpt-6-astra"}
+MODELS = {"agy": "gemini-4-neon-high", "codex": "gpt-6-astra", "claude": "claude-opus-5-6"}
 EFFORT = "high"  # for agy it is part of the model name
 WORKSPACE = arena.ROOT / "agy"
 AGENTS = WORKSPACE / ".agents/agents"
 CONVERSATIONS = Path.home() / ".gemini/antigravity-cli/conversations"
 CODEX_CONFIG = arena.ROOT / "codex/config.toml"
 CODEX_LOGIN = Path.home() / ".codex/auth.json"
+CLAUDE_CONFIG = Path.home() / ".privclaude"  # login of the privclaude shell function
+CLAUDE_FLAGS = [
+    "--safe-mode", "--setting-sources", "", "--strict-mcp-config", "--tools", "", "--disable-slash-commands",
+    "--no-session-persistence", "--effort", EFFORT, "--output-format", "json",
+]
 CODEX_WEEKLY_LIMIT = 95  # percent of the weekly quota at which no further call starts
 
 
@@ -110,7 +116,29 @@ def run_codex(prompt: str, model: str, instructions: Path | None = arena.INSTRUC
     }
 
 
-CLIS = {"agy": run_agy, "codex": run_codex}
+def run_claude(prompt: str, model: str) -> dict:
+    """Run claude in an empty directory with the subscription login."""
+    # An API key from .env would be billed instead of the subscription.
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
+    env["CLAUDE_CONFIG_DIR"] = str(CLAUDE_CONFIG)
+    command = ["claude", "-p", *CLAUDE_FLAGS, "--model", model, "--system-prompt-file", str(arena.INSTRUCTION)]
+    with tempfile.TemporaryDirectory() as cwd:
+        p = subprocess.run(command, cwd=cwd, env=env, input=prompt, capture_output=True, text=True, timeout=600)
+    try:
+        out = json.loads(p.stdout)
+    except json.JSONDecodeError:
+        out = {"is_error": True, "result": f"no JSON: {p.stdout}"}
+    models = list(out.get("modelUsage", {}))
+    ok = p.returncode == 0 and not out["is_error"] and out["stop_reason"] == "end_turn" and models == [model]
+    return {
+        "text": out["result"] if ok else None, "usage": out.get("usage"),
+        "tool_calls": out["num_turns"] - 1 if ok else None,
+        "error": None if ok else f"exit {p.returncode}, models {models}: {out.get('result')}",
+        "raw": {"command": command[:-1] + [arena.INSTRUCTION.name], "exit": p.returncode, "output": out, "stderr": p.stderr},
+    }
+
+
+CLIS = {"agy": run_agy, "codex": run_codex, "claude": run_claude}
 
 
 def generate_one(row: dict, args: argparse.Namespace, run_id: str, version: str, responses: dict) -> dict:
@@ -172,8 +200,10 @@ async def generate(args: argparse.Namespace) -> None:
     folder = arena.ROOT / "results/runs" / run_id
     folder.mkdir(parents=True)
     info = manifest(vars(args), arena.DATASET, rows[: len(records)], arena.text_path)
-    config = AGENTS / "flashcards/agent.md" if args.via == "agy" else CODEX_CONFIG
-    info |= {"note": f"via {args.via}", "cli_version": version, "cli_config": config.read_text()}
+    config = {
+        "agy": (AGENTS / "flashcards/agent.md").read_text(), "codex": CODEX_CONFIG.read_text(), "claude": CLAUDE_FLAGS,
+    }[args.via]
+    info |= {"note": f"via {args.via}", "cli_version": version, "cli_config": config}
     (folder / "manifest.json").write_text(json.dumps(info, indent=2, ensure_ascii=False))
     (folder / "generated.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     print("run", run_id, len(records), "highlights", total, "cards")
@@ -329,6 +359,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--concurrency", type=int, default=4)
     args = parser.parse_args()
+    if args.via == "claude" and args.command in ("regrade", "calibrate"):
+        parser.error("--via claude only supports generate and grade")
     args.model = args.model or MODELS[args.via]
     args.effort, args.retry_incomplete = EFFORT, False
     load_dotenv(arena.ROOT / ".env")
