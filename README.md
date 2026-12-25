@@ -20,7 +20,7 @@ Re-evaluates current LLMs on the flashcard arena from *Memory Machines* (Ozzie K
 
 ### Prefix: first 33 highlights (effort: `high`)
 
-Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 / GPT-6.3 Astra (`codex`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
+Same highlight order. Gemini 4 Neon and Helium (`agy`), GPT-6 / GPT-6.3 Astra (`codex`), and Opus 5.6 (`claude`) ran through subscription CLIs (minor prompt/tool-schema overhead, 0 tool calls). **Eq. vs.** = usable-rate delta (pp) truncated to the smaller card count per highlight.
 
 | Generator | Cards | T0 | T1 | T2 | T3 | Usable | Eq. vs. 5 | Eq. vs. 5.6 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -29,9 +29,11 @@ Same highlight order. Gemini 4 Neon and Helium (`agy`) and GPT-6 / GPT-6.3 Astra
 | Gemini Helium | 50 | 5 | 16 | 16 | 13 | 58.0% [44, 73] | +2.3 [−11, 16] | +8.0 [−6, 25] |
 | GPT-6 Astra | 50 | 4 | 18 | 11 | 17 | 56.0% [46, 68] | +0.0 [−17, 17] | +8.0 [−2, 21] |
 | Sonnet 5 | 49 | 4 | 19 | 20 | 6 | 53.1% [40, 65] | | |
+| Opus 5.6 | 70 | 10 | 23 | 21 | 16 | 52.9% [43, 63] | +2.2 [−13, 18] | +9.1 [−2, 19] |
 | Sonnet 5.6 | 78 | 13 | 30 | 24 | 11 | 44.9% [33, 58] | | |
 
-- GPT-6.3 Astra, Gemini Helium, and GPT-6 Astra are indistinguishable from either Sonnet on 33 highlights; at equal card counts, they trail Gemini 4 Neon by 9.1 pp [−25, 7] (GPT-6.3 Astra) and 13.6 pp [−27, 0] (Helium).
+- GPT-6.3 Astra, Gemini Helium, GPT-6 Astra, and Opus 5.6 are indistinguishable from either Sonnet on 33 highlights; at equal card counts, they trail Gemini 4 Neon by 9.1 pp [−25, 7] (GPT-6.3 Astra), 13.3 pp [−28, 2] (Opus 5.6), and 13.6 pp [−27, 0] (Helium).
+- Opus 5.6 writes 2.1 cards/hl; 87.9% of highlights get at least one usable card (Gemini 4 Neon: 84.8%), at 1.00 vs. 0.39 unusable cards/hl.
 - Both Sonnets score lower on this prefix than on all 176 highlights; rates are not comparable across tables.
 
 ## Judge Checks
@@ -85,6 +87,7 @@ uv run scripts/arena.py run --limit 10        # paid
 # CLI generators (only grading is paid; --cards 0 runs all highlights)
 uv run scripts/cli_run.py generate --via codex --cards 50
 uv run scripts/cli_run.py grade --via codex --run <run id> --budget 1
+uv run scripts/cli_run.py generate --via claude --highlights 33   # login from ~/.privclaude
 uv run scripts/cli_run.py regrade --run <run id> --model gemini-helium-high --cards 50
 uv run scripts/cli_run.py calibrate --via codex --model gpt-6.2-sol --cards 100
 ```
