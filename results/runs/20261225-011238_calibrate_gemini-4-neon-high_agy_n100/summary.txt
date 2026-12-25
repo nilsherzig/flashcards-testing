@@ -1,0 +1,9 @@
+run 20261225-011238_calibrate_gemini-4-neon-high_agy_n100 (via agy)
+rows: human tier, columns: judge tier
+    T0  T1  T2  T3
+T0  19   6   1   0
+T1   5  20   7   0
+T2   0   1  15  15
+T3   3   4   3   1
+gemini-4-neon-high: same tier 55.0%, same usable verdict 84.0% (n=100)
+published Sonnet 4.5: same tier 49.0%, same usable verdict 80.4% (n=286)
